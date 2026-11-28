@@ -390,43 +390,19 @@ void ui_main_screen_init(void)
     lv_obj_set_style_bg_color(ui_Slider1, lv_color_hex(0xFFFFFF), LV_PART_KNOB | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_Slider1, 255, LV_PART_KNOB | LV_STATE_DEFAULT);
 
-    /* spectrum analyzer toggle: replaces the Now Playing page when on */
-    ui_spectrum_label = lv_label_create(ui_Settings);
-    lv_obj_set_width(ui_spectrum_label, LV_SIZE_CONTENT);
-    lv_obj_set_height(ui_spectrum_label, LV_SIZE_CONTENT);
-    lv_obj_set_y(ui_spectrum_label, 56);
-    lv_label_set_text(ui_spectrum_label, "Spectrum analyzer");
-    lv_obj_set_style_text_color(ui_spectrum_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_opa(ui_spectrum_label, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui_spectrum_label, &inter_12, LV_PART_MAIN | LV_STATE_DEFAULT);
-
-    ui_spectrum_switch = lv_switch_create(ui_Settings);
-    lv_obj_set_size(ui_spectrum_switch, 40, 20);
-    /* right edge lines up with the brightness slider, centered on the label row */
-    lv_obj_set_pos(ui_spectrum_switch, 242 - 40, 53);
-    lv_obj_set_style_bg_color(ui_spectrum_switch, lv_color_hex(0x353535), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_spectrum_switch, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(ui_spectrum_switch, lv_color_hex(0xD9D9D9), LV_PART_INDICATOR | LV_STATE_CHECKED);
-    lv_obj_set_style_bg_opa(ui_spectrum_switch, 255, LV_PART_INDICATOR | LV_STATE_CHECKED);
-    lv_obj_set_style_bg_color(ui_spectrum_switch, lv_color_hex(0xFFFFFF), LV_PART_KNOB | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_spectrum_switch, 255, LV_PART_KNOB | LV_STATE_DEFAULT);
-    if (settings_get_spectrum()) {
-        lv_obj_add_state(ui_spectrum_switch, LV_STATE_CHECKED);
-    }
-
     /* flip screen about the x-axis (upside down) */
     ui_flip_label = lv_label_create(ui_Settings);
     lv_obj_set_width(ui_flip_label, LV_SIZE_CONTENT);
     lv_obj_set_height(ui_flip_label, LV_SIZE_CONTENT);
-    lv_obj_set_y(ui_flip_label, 88);
+    lv_obj_set_y(ui_flip_label, 56);
     lv_label_set_text(ui_flip_label, "Flip screen");
     lv_obj_set_style_text_color(ui_flip_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_flip_label, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_flip_label, &inter_12, LV_PART_MAIN | LV_STATE_DEFAULT);
-
+    
     ui_flip_switch = lv_switch_create(ui_Settings);
     lv_obj_set_size(ui_flip_switch, 40, 20);
-    lv_obj_set_pos(ui_flip_switch, 242 - 40, 85);
+    lv_obj_set_pos(ui_flip_switch, 242 - 40, 53);
     lv_obj_set_style_bg_color(ui_flip_switch, lv_color_hex(0x353535), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_flip_switch, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_flip_switch, lv_color_hex(0xD9D9D9), LV_PART_INDICATOR | LV_STATE_CHECKED);
@@ -435,6 +411,30 @@ void ui_main_screen_init(void)
     lv_obj_set_style_bg_opa(ui_flip_switch, 255, LV_PART_KNOB | LV_STATE_DEFAULT);
     if (settings_get_flip_vertical()) {
         lv_obj_add_state(ui_flip_switch, LV_STATE_CHECKED);
+    }
+
+    /* spectrum analyzer toggle: replaces the Now Playing page when on */
+    ui_spectrum_label = lv_label_create(ui_Settings);
+    lv_obj_set_width(ui_spectrum_label, LV_SIZE_CONTENT);
+    lv_obj_set_height(ui_spectrum_label, LV_SIZE_CONTENT);
+    lv_obj_set_y(ui_spectrum_label, 88);
+    lv_label_set_text(ui_spectrum_label, "Spectrum analyzer");
+    lv_obj_set_style_text_color(ui_spectrum_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_spectrum_label, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_spectrum_label, &inter_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    ui_spectrum_switch = lv_switch_create(ui_Settings);
+    lv_obj_set_size(ui_spectrum_switch, 40, 20);
+    /* right edge lines up with the brightness slider, centered on the label row */
+    lv_obj_set_pos(ui_spectrum_switch, 242 - 40, 85);
+    lv_obj_set_style_bg_color(ui_spectrum_switch, lv_color_hex(0x353535), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_spectrum_switch, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_spectrum_switch, lv_color_hex(0xD9D9D9), LV_PART_INDICATOR | LV_STATE_CHECKED);
+    lv_obj_set_style_bg_opa(ui_spectrum_switch, 255, LV_PART_INDICATOR | LV_STATE_CHECKED);
+    lv_obj_set_style_bg_color(ui_spectrum_switch, lv_color_hex(0xFFFFFF), LV_PART_KNOB | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_spectrum_switch, 255, LV_PART_KNOB | LV_STATE_DEFAULT);
+    if (settings_get_spectrum()) {
+        lv_obj_add_state(ui_spectrum_switch, LV_STATE_CHECKED);
     }
 
     /* LVGL 9's tabview tab bar holds individual lv_button children (not a
