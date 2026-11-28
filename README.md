@@ -4,15 +4,26 @@ A modern Bluetooth audio system for your vehicle.
 
 ## What is it?
 
-The Coupé is a small ESP32 powered drop-in infotainment system for your vehicle. It receives audio over Bluetooth from your mobile device and plays it to your car through an I2S compatible DAC. It also consists of a 3.2 inch touch display that indicates what song is playing, artist, album, along with the cover art.
+The Coupé is a small ESP32 powered drop-in infotainment system for your vehicle. It receives audio over Bluetooth from your mobile device and plays it to your car through an I2S compatible DAC. It also consists of a ~1.44 - 4 inch touch display that indicates what song is playing, artist, album, along with the cover art.
+
+## General Feature List
+* Bluetooth A2DP sink playback
+* Display playing track name, artist, album
+* Track progress
+* Album cover
+* Spectrum analyzer
+* Device pairing management
+* Display orientation flipping
+* Local playback via SD filesystem
+* And more!
 
 ## Building
 
 These are the steps for building your own Coupé.
 
-### Parts List
+### Bill of Materials
 
-Below is a general parts list of what you may need. If you choose to build one without a PCB, you may need wire and a breadboard/perfboard. If you choose to use a PCB, you may want to ensure you have a soldering iron and solder. You may also want to have a 3D printer on hand (the 3D print shown here has been printed on both the Bambu X1E and P2S).
+Below is a general parts list of what you may need. If you choose to build one without a PCB, you may need wire and a breadboard/perfboard. You may also want to have a 3D printer on hand (the 3D print shown here has been printed on both the Bambu X1E and P2S).
 
 | Part | Role | Description | Vendor |
 | --- | --- | --- | --- |
@@ -23,12 +34,19 @@ Below is a general parts list of what you may need. If you choose to build one w
 | 3D Printed Enclosure (Optional) | Case | Fusion 360 .f3d and .3mf provided | PLA/PETG
 
 ### Schematic
-As a general guide to how everything is going to be connected, below is the schematic. Here, the USB C receptacle is fully optional, as it is only supplying 5V to the AMS1117 on the ESP32 board itself, which could be done with its own UART connector regardless. Making all connections listed in this schematic will allow you to have a working prototype before ordering a custom PCB.
+Schematics are shown below for the ESP WROVER, audio module, power delivery/UART, and display, respectively. These are accessible through individual pages, linked in the root in KiCad. Modules are connected via global labels.
 
-![schematic](./docs/schematic.png "Schematic")
+#### ESP
+![schematic](./docs/sch_esp.png "ESP Schematic")
+
+#### Audio
+![schematic](./docs/sch_audio.png "Audio Schematic")
+
+#### Power
+![schematic](./docs/sch_power.png "Power Schematic")
 
 ### PCB
-Below is the PCB that will be used for the project. Its dimensions are 90 mm x 56 mm, being just larger than the 3.2" display. It is shown below:
+Below is the previous PCB that was used for the project. Its dimensions are 90 mm x 56 mm, being just larger than the 3.2" display. A more modern version will be updated soon. It is shown below:
 
 ![pcb](./docs/pcb.png "PCB")
 
